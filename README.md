@@ -217,3 +217,69 @@ python -m src.interpreter output/sgn_test.bin output/sgn_dump.csv 10 22
 Результат по адресам 20-22:
 
 [-1, 0, 1]
+
+## Тестовая задача
+
+Выполнить поэлементно операцию sgn() над вектором
+длиной 8 элементов. Результат записать в исходный вектор.
+
+Вектор размещается в памяти по адресам 10-17.
+Для каждого элемента выполняется команда sgn(),
+в которой адрес источника совпадает с адресом результата.
+
+### Пример 1
+
+Исходный вектор:
+
+[-15, 8, 0, -3, 27, -42, 1, 0]
+
+Результат:
+
+[-1, 1, 0, -1, 1, -1, 1, 0]
+
+```powershell
+.\run.bat tests/vector_1.json output/vector_1.bin
+python -m src.interpreter output/vector_1.bin output/vector_1.csv 10 17
+Get-Content output/vector_1.csv
+```
+
+### Пример 2
+
+Исходный вектор:
+
+[10, 20, 30, 40, 50, 60, 70, 80]
+
+Результат:
+
+[1, 1, 1, 1, 1, 1, 1, 1]
+
+```powershell
+.\run.bat tests/vector_2.json output/vector_2.bin
+python -m src.interpreter output/vector_2.bin output/vector_2.csv 10 17
+Get-Content output/vector_2.csv
+```
+
+### Пример 3
+
+Исходный вектор:
+
+[-100, -50, 0, -1, -2048, 2047, 0, -7]
+
+Результат:
+
+[-1, -1, 0, -1, -1, 1, 0, -1]
+
+```powershell
+.\run.bat tests/vector_3.json output/vector_3.bin
+python -m src.interpreter output/vector_3.bin output/vector_3.csv 10 17
+Get-Content output/vector_3.csv
+```
+
+Каждая программа содержит 24 машинные команды.
+Размер каждого бинарного файла составляет 120 байт.
+
+Для проверки всех этапов реализовано 10 автоматических тестов.
+
+```bash
+python -m unittest discover -s tests -v
+```
