@@ -1,0 +1,29 @@
+{
+    "program": [
+        {"op": "load", "register": 0, "value": 10},
+        {"op": "write", "register": 0, "address": 10},
+        {"op": "load", "register": 0, "value": 20},
+        {"op": "write", "register": 0, "address": 11},
+        {"op": "load", "register": 0, "value": 30},
+        {"op": "write", "register": 0, "address": 12},
+        {"op": "load", "register": 0, "value": 40},
+        {"op": "write", "register": 0, "address": 13},
+        {"op": "load", "register": 0, "value": 50},
+        {"op": "write", "register": 0, "address": 14},
+        {"op": "load", "register": 0, "value": 60},
+        {"op": "write", "register": 0, "address": 15},
+        {"op": "load", "register": 0, "value": 70},
+        {"op": "write", "register": 0, "address": 16},
+        {"op": "load", "register": 0, "value": 80},
+        {"op": "write", "register": 0, "address": 17},
+
+        {"op": "sgn", "destination": 10, "source": 10},
+        {"op": "sgn", "destination": 11, "source": 11},
+        {"op": "sgn", "destination": 12, "source": 12},
+        {"op": "sgn", "destination": 13, "source": 13},
+        {"op": "sgn", "destination": 14, "source": 14},
+        {"op": "sgn", "destination": 15, "source": 15},
+        {"op": "sgn", "destination": 16, "source": 16},
+        {"op": "sgn", "destination": 17, "source": 17}
+    ]
+}

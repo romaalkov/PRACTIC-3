@@ -56,3 +56,26 @@ class InterpreterTests(unittest.TestCase):
 
         self.assertEqual(memory[10:13], [-15, 0, 27])
         self.assertEqual(memory[20:23], [-1, 0, 1])
+    def test_vector_1(self):
+        """Проверить смешанный вектор."""
+        path = Path(__file__).with_name("vector_1.json")
+        code = encode_program(load_program(path))
+        memory = run_program(code)
+        expected = [-1, 1, 0, -1, 1, -1, 1, 0]
+        self.assertEqual(memory[10:18], expected)
+
+    def test_vector_2(self):
+        """Проверить вектор положительных чисел."""
+        path = Path(__file__).with_name("vector_2.json")
+        code = encode_program(load_program(path))
+        memory = run_program(code)
+        expected = [1, 1, 1, 1, 1, 1, 1, 1]
+        self.assertEqual(memory[10:18], expected)
+
+    def test_vector_3(self):
+        """Проверить вектор с граничными значениями."""
+        path = Path(__file__).with_name("vector_3.json")
+        code = encode_program(load_program(path))
+        memory = run_program(code)
+        expected = [-1, -1, 0, -1, -1, 1, 0, -1]
+        self.assertEqual(memory[10:18], expected)
