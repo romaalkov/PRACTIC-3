@@ -15,6 +15,7 @@ CONSTANT_BITS = 12
 LOAD = COMMANDS["load"][0]
 READ = COMMANDS["read"][0]
 WRITE = COMMANDS["write"][0]
+SGN = COMMANDS["sgn"][0]
 
 
 def decode_command(data):
@@ -34,9 +35,12 @@ def signed_constant(value):
         return value - (1 << CONSTANT_BITS)
     return value
 
+def sgn(value):
+    """Определить знак числа."""
+    return (value > 0) - (value < 0)
 
 def execute_command(command, registers, memory):
-    """Выполнить одну команду работы с памятью."""
+    """Выполнить одну машинную команду."""
     opcode = command["A"]
     b = command["B"]
     c = command["C"]
@@ -48,8 +52,10 @@ def execute_command(command, registers, memory):
         registers[c] = memory[address]
     elif opcode == WRITE:
         memory[c] = registers[b]
+    elif opcode == SGN:
+        memory[b] = sgn(memory[c])
     else:
-        raise ValueError(f"Команда {opcode} пока не поддерживается")
+        raise ValueError(f"Команда {opcode} не поддерживается")
 
 
 def run_program(code):

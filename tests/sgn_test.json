@@ -1,0 +1,13 @@
+{
+    "program": [
+        {"op": "load", "register": 0, "value": -15},
+        {"op": "write", "register": 0, "address": 10},
+        {"op": "load", "register": 0, "value": 0},
+        {"op": "write", "register": 0, "address": 11},
+        {"op": "load", "register": 0, "value": 27},
+        {"op": "write", "register": 0, "address": 12},
+        {"op": "sgn", "destination": 20, "source": 10},
+        {"op": "sgn", "destination": 21, "source": 11},
+        {"op": "sgn", "destination": 22, "source": 12}
+    ]
+}

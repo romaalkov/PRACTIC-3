@@ -48,3 +48,11 @@ class InterpreterTests(unittest.TestCase):
         ]
         memory = run_program(encode_program(program))
         self.assertEqual(memory[10], -7)
+    def test_sgn(self):
+        """Проверить определение знака числа."""
+        path = Path(__file__).with_name("sgn_test.json")
+        code = encode_program(load_program(path))
+        memory = run_program(code)
+
+        self.assertEqual(memory[10:13], [-15, 0, 27])
+        self.assertEqual(memory[20:23], [-1, 0, 1])
