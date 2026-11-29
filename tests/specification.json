@@ -1,0 +1,25 @@
+{
+    "program": [
+        {
+            "op": "load",
+            "register": 2,
+            "value": 392
+        },
+        {
+            "op": "read",
+            "base": 3,
+            "register": 15,
+            "offset": 88
+        },
+        {
+            "op": "write",
+            "register": 5,
+            "address": 54
+        },
+        {
+            "op": "sgn",
+            "destination": 237,
+            "source": 358
+        }
+    ]
+}
