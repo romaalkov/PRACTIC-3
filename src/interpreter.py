@@ -11,6 +11,7 @@ REGISTER_COUNT = 2 ** 4
 MEMORY_SIZE = 2 ** 13
 OPCODE_BITS = 8
 CONSTANT_BITS = 12
+ZERO = 0
 
 LOAD = COMMANDS["load"][0]
 READ = COMMANDS["read"][0]
@@ -37,7 +38,7 @@ def signed_constant(value):
 
 def sgn(value):
     """Определить знак числа."""
-    return (value > 0) - (value < 0)
+    return (value > ZERO) - (value < ZERO)
 
 def execute_command(command, registers, memory):
     """Выполнить одну машинную команду."""
