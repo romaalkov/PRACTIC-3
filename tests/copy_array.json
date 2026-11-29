@@ -1,0 +1,17 @@
+{
+    "program": [
+        {"op": "load", "register": 0, "value": 12},
+        {"op": "write", "register": 0, "address": 10},
+        {"op": "load", "register": 0, "value": 34},
+        {"op": "write", "register": 0, "address": 11},
+        {"op": "load", "register": 0, "value": 56},
+        {"op": "write", "register": 0, "address": 12},
+        {"op": "load", "register": 1, "value": 10},
+        {"op": "read", "base": 1, "register": 2, "offset": 0},
+        {"op": "write", "register": 2, "address": 20},
+        {"op": "read", "base": 1, "register": 2, "offset": 1},
+        {"op": "write", "register": 2, "address": 21},
+        {"op": "read", "base": 1, "register": 2, "offset": 2},
+        {"op": "write", "register": 2, "address": 22}
+    ]
+}
